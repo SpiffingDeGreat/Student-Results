@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Result Checker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0a0f1c;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }.container {
+  background: #111a2e;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 0 20px #00f0ff;
+  width: 350px;
+  text-align: center;
+}
+
+h2 {
+  color: #00f0ff;
+}
+
+input {
+  width: 90%;
+  padding: 10px;
+  margin: 10px 0;
+  border: none;
+  border-radius: 6px;
+  outline: none;
+}
+
+button {
+  background: #00f0ff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #00c8d6;
+}
+
+.result {
+  margin-top: 20px;
+  padding: 10px;
+  background: #0a0f1c;
+  border-radius: 6px;
+  box-shadow: 0 0 10px #00f0ff;
+}
+
+  </style>
+</head>
+<body><div class="container">
+  <h2>Student Result Checker</h2>
+  <input type="text" id="studentId" placeholder="Enter Student ID">
+  <button onclick="checkResult()">Check Result</button>  <div class="result" id="resultBox" style="display:none;"></div>
+</div><script>
+  const students = {
+    "101": { name: "John Doe", score: 85, grade: "A" },
+    "102": { name: "Jane Smith", score: 72, grade: "B" },
+    "103": { name: "Michael Lee", score: 60, grade: "C" }
+  };
+
+  function checkResult() {
+    const id = document.getElementById("studentId").value;
+    const resultBox = document.getElementById("resultBox");
+
+    if (students[id]) {
+      const student = students[id];
+      resultBox.style.display = "block";
+      resultBox.innerHTML = `
+        <p><strong>Name:</strong> ${student.name}</p>
+        <p><strong>Score:</strong> ${student.score}</p>
+        <p><strong>Grade:</strong> ${student.grade}</p>
+      `;
+    } else {
+      resultBox.style.display = "block";
+      resultBox.innerHTML = "<p style='color:red;'>Student not found</p>";
+    }
+  }
+</script></body>
+</html>
